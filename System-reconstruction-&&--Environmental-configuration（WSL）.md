@@ -1,4 +1,4 @@
-# 系统重构与ssh环境配置
+# 系统重构与WSL环境配置
 ## 系统重构
 ### 关于笔记本的硬件信息
 * 关于笔记本电脑的硬盘配置有三种形式:机械硬盘、固态硬盘和混合硬盘（固态+机械）     
@@ -36,8 +36,41 @@
 * 后续工作     
 若笔记本的主板上在购买时写入了激活密匙，则不用手动激活。但若没有，则应该手动激活         
 手动激活如下：
+
 1. 进入设置界面，选择更新与安全      
 1.点击激活选项，输入产品密匙，根据提示步骤，即可完成激活
 
 
 至此，window10专业版的系统重构完成。
+
+***
+
+## WSL 环境的搭建以及配置免密登录     
+###  WSL 环境的搭建             
+WSL是“Windows Subsystem for Linux”的缩写，顾名思义，WSL就是Windows系统的Linux子系统，其作为Windows组件搭载在Windows10周年更新（1607）后的Windows系统中。   
+方法/步骤：
+1.进入控制面板，选择程序和功能      
+1.点击启用或关闭Windows功能，并勾选，适用于Linux的Windows子系统，之后重启电脑    
+1.在微软的Microsoft store中安装习惯用的Linux子系统（搜索WSL即可，本机装了ubuntu18.04 LTS以及openSUSE-Leap-15-1）
+1.安装完成后，启动快捷方式，按照提示初始化，创建账户即可
+
+### SSH免密登录
+为了远程访问服务器或其他计算机，通常会使用SSH进行远程登陆。       
+[免密登录原理](https://blog.csdn.net/u012814506/article/details/50932898)      
+清晰版原理图       
+![免密登录原理图](https://img-blog.csdn.net/20171214163915177?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvcXFfMjY5MDcyNTE=/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/SouthEast)                        
+方法/步骤：
+* 对于Linux系统：  参考[Linux远程登录](http://www.ruanyifeng.com/blog/2011/12/ssh_remote_login.html)        
+1.先用ssh登录到所要登录的服务器中              
+命令为：ssh user@host               
+第一次登录要在提示界面中输入yes选项并输入密码                         
+1.在终端运行ssh-keygen命令，一直回车默认即可          
+1.上述运行正确之后键入ssh-copy-id user@host 输入一次密码即可               
+* 对于Windows系统：                
+      由于windows系统不支持ssh-copy-id 这一命令，因而我们则需直接从远程的服务器中把公用密匙拷到当前目录。              
+1.和Linux一样的方法在powershell中登录服务器              
+1.以管理员身份运行powershell，将远程服务器上的密匙拷过来即可
+   命令为： scp user@host:.ssh/id_rsa* ./.ssh/
+若要是想互访的话，则还要再将服务器的密匙也拷过来
+   命令为： scp user@host:.ssh/au* ./.ssh/
+      
