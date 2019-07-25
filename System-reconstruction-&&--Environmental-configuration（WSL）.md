@@ -68,9 +68,9 @@ WSL是“Windows Subsystem for Linux”的缩写，顾名思义，WSL就是Windo
 1.上述运行正确之后键入ssh-copy-id user@host 输入一次密码即可               
 * 对于Windows系统：                
       由于windows系统不支持ssh-copy-id 这一命令，因而我们则需直接从远程的服务器中把公用密匙拷到当前目录。              
-1.和Linux一样的方法在powershell中登录服务器              
-1.以管理员身份运行powershell，将远程服务器上的密匙拷过来即可
-   命令为： scp user@host:.ssh/id_rsa* ./.ssh/
-若要是想互访的话，则还要再将服务器的密匙也拷过来
-   命令为： scp user@host:.ssh/au* ./.ssh/
+1.和Linux一样的方法在powershell中登录服务器               
+1.以管理员身份运行powershell，将远程服务器上的密匙拷过来即可               
+   命令为： scp user@host:.ssh/id_rsa* ./.ssh/                
+若要是想互访的话，则还要再将服务器的密匙也拷过来               
+   命令为： scp user@host:.ssh/au* ./.ssh/                      
       
